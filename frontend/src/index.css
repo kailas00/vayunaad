@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --canvas: #F1EEE7;
+    --canvas-2: #EAE6DC;
+    --card: #FFFFFF;
+    --ink: #1B1B1F;
+    --muted: #6B6B72;
+    --line: #E6E2D8;
+    --accent: #F97316;
+    --accent-2: #0D9488;
+    --dot: rgba(0,0,0,0.045);
+}
+.dark {
+    --canvas: #0D0E11;
+    --canvas-2: #101216;
+    --card: #17181C;
+    --ink: #ECECEE;
+    --muted: #9A9AA2;
+    --line: #2A2B31;
+    --accent: #FB8B3C;
+    --accent-2: #2DD4BF;
+    --dot: rgba(255,255,255,0.04);
+}
+
+body {
+    margin: 0;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--ink);
+    background-color: var(--canvas);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Background image system for light and dark modes (balanced subtle 1.5px micro-blur) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -6px;
+    background-image: url('./assets/whitemode.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: blur(1.5px);
+    transform: scale(1.01);
+    opacity: 0.96;
+    z-index: -2;
+    pointer-events: none;
+    transition: background-image 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.dark body::before {
+    background-image: url('./assets/darkmode.png');
+    opacity: 0.96;
+}
+
+h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+@layer base {
+    :root {
+        --background: 44 20% 92%;
+        --foreground: 240 6% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 240 6% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 240 6% 11%;
+        --primary: 240 6% 11%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 40 12% 90%;
+        --secondary-foreground: 240 6% 11%;
+        --muted: 40 12% 90%;
+        --muted-foreground: 240 4% 42%;
+        --accent: 40 12% 90%;
+        --accent-foreground: 240 6% 11%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 40 15% 87%;
+        --input: 40 15% 87%;
+        --ring: 240 6% 11%;
+        --radius: 1rem;
+    }
+    .dark {
+        --background: 220 12% 6%;
+        --foreground: 240 5% 92%;
+        --card: 228 11% 10%;
+        --card-foreground: 240 5% 92%;
+        --popover: 228 11% 10%;
+        --popover-foreground: 240 5% 92%;
+        --primary: 24 96% 61%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 228 8% 16%;
+        --secondary-foreground: 240 5% 92%;
+        --muted: 228 8% 16%;
+        --muted-foreground: 240 4% 63%;
+        --accent: 228 8% 16%;
+        --accent-foreground: 240 5% 92%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 228 8% 19%;
+        --input: 228 8% 19%;
+        --ring: 24 96% 61%;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+}
+
+/* ---- surfaces with modern Glassmorphism ---- */
+.bg-canvas { background-color: transparent; }
+.glass-header {
+    background-color: color-mix(in srgb, var(--canvas) 75%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+.vn-card {
+    background: color-mix(in srgb, var(--card) 85%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+}
+.dark .vn-card {
+    background: color-mix(in srgb, var(--card) 80%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.vn-shadow-lg { box-shadow: 0 10px 35px rgba(0,0,0,0.12); }
+.vn-glass-panel {
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+.dark .vn-glass-panel {
+    background: color-mix(in srgb, var(--card) 78%, transparent);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.stat-num { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; }
+
+/* ---- dark-mode remap of raw tailwind utilities used across the app ---- */
+.dark .bg-white { background-color: var(--card); }
+.dark .bg-neutral-50 { background-color: #1E1F24; }
+.dark .bg-neutral-100 { background-color: #24262C; }
+.dark .bg-neutral-200 { background-color: #2E3037; }
+.dark .bg-neutral-900 { background-color: var(--accent); }
+.dark .hover\:bg-neutral-800:hover { background-color: #E8790F; }
+.dark .hover\:bg-neutral-100:hover { background-color: #24262C; }
+.dark .hover\:bg-neutral-200:hover { background-color: #2E3037; }
+.dark .hover\:bg-neutral-50:hover { background-color: #1E1F24; }
+.dark .text-neutral-900 { color: #ECECEE; }
+.dark .text-neutral-800 { color: #DEDEE2; }
+.dark .text-neutral-700 { color: #C9C9CF; }
+.dark .text-neutral-600 { color: #AFAFB6; }
+.dark .text-neutral-500 { color: #9A9AA2; }
+.dark .text-neutral-400 { color: #7C7C84; }
+.dark .hover\:text-neutral-900:hover { color: #ECECEE; }
+.dark .hover\:text-neutral-700:hover { color: #C9C9CF; }
+.dark .border-neutral-50 { border-color: #1E1F24; }
+.dark .border-neutral-100 { border-color: #24262C; }
+.dark .border-neutral-200 { border-color: #2E3037; }
+.dark .ring-neutral-900 { --tw-ring-color: var(--accent); }
+
+/* soft status tints in dark */
+.dark .bg-emerald-50 { background-color: rgba(16,185,129,0.15); }
+.dark .bg-amber-50 { background-color: rgba(245,158,11,0.15); }
+.dark .bg-rose-50 { background-color: rgba(244,63,94,0.15); }
+.dark .bg-sky-50 { background-color: rgba(56,189,248,0.15); }
+.dark .bg-indigo-50 { background-color: rgba(99,102,241,0.15); }
+.dark .text-emerald-700 { color: #34D399; }
+.dark .text-amber-700 { color: #FBBF24; }
+.dark .text-rose-700 { color: #FB7185; }
+.dark .text-sky-700, .dark .text-sky-600 { color: #38BDF8; }
+.dark .text-indigo-700, .dark .text-indigo-600 { color: #A5B4FC; }
+.dark .text-emerald-600, .dark .text-rose-600, .dark .text-amber-600 { filter: brightness(1.25); }
+.dark .border-emerald-200 { border-color: rgba(16,185,129,0.3); }
+.dark .border-amber-200 { border-color: rgba(245,158,11,0.3); }
+.dark .border-rose-200 { border-color: rgba(244,63,94,0.3); }
+.dark .border-emerald-100 { border-color: rgba(16,185,129,0.22); }
+.dark .border-amber-100 { border-color: rgba(245,158,11,0.22); }
+.dark .border-sky-100 { border-color: rgba(56,189,248,0.22); }
+
+/* ---- animations ---- */
+@keyframes vn-wave { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes vn-pulse-ring { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes vn-float {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-40px) translateX(12px); opacity: 0; }
+}
+@keyframes vn-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.vn-fade-up { animation: vn-fade-up 0.5s ease-out both; }
+.dot-pulse::before {
+    content: ''; position: absolute; inset: -6px; border-radius: 9999px;
+    background: currentColor; animation: vn-pulse-ring 1.8s ease-out infinite;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 40%, transparent); border-radius: 8px; }
+
+/* ---- Leaflet ---- */
+.leaflet-container { font-family: 'Manrope', sans-serif; background: var(--canvas-2); cursor: grab; }
+.leaflet-container:active { cursor: grabbing; }
+.leaflet-interactive { cursor: pointer !important; }
+.leaflet-control-zoom { border: none !important; box-shadow: 0 4px 16px rgba(0,0,0,0.12); border-radius: 12px; overflow: hidden; }
+.leaflet-control-zoom a {
+    border-radius: 10px !important; border: none !important;
+    background: var(--card) !important; color: var(--ink) !important;
+}
+.leaflet-bar a { border-bottom-color: var(--line) !important; }
+.vn-map-label {
+    background: color-mix(in srgb, var(--card) 92%, transparent) !important;
+    border: none !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12) !important;
+    border-radius: 9px !important;
+    font-size: 11px !important; font-weight: 700 !important;
+    color: var(--ink) !important; padding: 3px 9px !important;
+}
+.vn-map-label::before { display: none !important; }
+.vn-map-pulse { display: block; width: 14px; height: 14px; border-radius: 9999px; background: var(--c); position: relative; }
+.vn-map-pulse::after {
+    content: ''; position: absolute; inset: 0; border-radius: 9999px;
+    background: var(--c); animation: vn-pulse-ring var(--spd, 1.8s) ease-out infinite;
+}
+
+/* Dark map: OpenStreetMap tiles are light, so invert them */
+.vn-tiles-dark {
+    filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
