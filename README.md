@@ -16,6 +16,24 @@
 
 This is a **hackathon prototype**. The web platform works end to end; the sensors are simulated.
 
+## Screenshots
+
+**Public live map.** Anyone can see how loud and how clean each monitored area is.
+
+![Public live map](docs/screenshots/public-map.png)
+
+**Authority command centre.** A prioritised alert queue with the likely noise source.
+
+![Authority command centre](docs/screenshots/authority-command-center.jpg)
+
+**Alert detail.** Why an alert was raised, with corroborating sensors and the response workflow.
+
+![Alert detail](docs/screenshots/authority-alert-detail.jpg)
+
+**Admin scenario controller.** Trigger simulated events such as amplified music, construction or a PM2.5 spike to demo the full flow.
+
+![Admin scenario controller](docs/screenshots/admin-scenario-controller.jpg)
+
 ## What is implemented
 
 | Area | In this repository | Not yet built (see [design](docs/DESIGN.md)) |
